@@ -1,0 +1,62 @@
+/* Step 1 — controls. Step 2 — seamless white reading surface (scoped to .ebook-on). */
+
+/* ---- Step 2: seamless white page (only while ebook mode is active) ----
+ * Everything here is under html.ebook-on, so removing the class fully reverts. */
+
+/* Surrounding gray canvas -> white */
+html.ebook-on .kix-appview-editor,
+html.ebook-on .kix-appview-editor-container,
+html.ebook-on .kix-rotatingtilemanager,
+html.ebook-on .kix-rotatingtilemanager-content,
+html.ebook-on #docs-editor-container {
+  background: #ffffff !important;
+}
+
+/* Page sheets -> no border / shadow so they blend into the white */
+html.ebook-on .kix-page-paginated,
+html.ebook-on .kix-page {
+  background: #ffffff !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+/* Click zones in the margins beside the page (transparent, page stays editable).
+ * Low z-index on purpose: Docs' own menus/dropdowns render far above this, so
+ * they always take precedence over the page-turn zones. */
+.ebook-zone {
+  position: fixed;
+  z-index: 1;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.ebook-zone:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* Faint chevron hint on hover */
+.ebook-zone::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 34px/1 system-ui, sans-serif;
+  color: rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ebook-zone:hover::after {
+  opacity: 1;
+}
+
+#ebook-zone-left::after {
+  content: "‹";
+  left: 40%;
+}
+
+#ebook-zone-right::after {
+  content: "›";
+  right: 40%;
+}
